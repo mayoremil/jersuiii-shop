@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Jersey Shop</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: black;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      text-align: center;
+      margin: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    img {
+      width: 100%;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Магазин джерси</h1>
+</header>
+
+<nav>
+  <button onclick="show('clubs')">Клубы</button>
+  <button onclick="show('national')">Сборные</button>
+</nav>
+
+<div id="clubs" class="container">
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Барселона</h3>
+    <p>€79</p>
+  </div>
+</div>
+
+<div id="national" class="container hidden">
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Аргентина</h3>
+    <p>€80</p>
+  </div>
+</div>
+
+<script>
+function show(type) {
+  document.getElementById('clubs').classList.add('hidden');
+  document.getElementById('national').classList.add('hidden');
+  document.getElementById(type).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
